@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petals & Gilded Admin | Boutique Floral Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-theme="light">
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">
+                    <i data-lucide="flower-2"></i>
+                </div>
+                <span class="brand-name">Petals & Gilded</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="dashboard">
+                    <i data-lucide="layout-grid"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-target="orders">
+                    <i data-lucide="shopping-cart"></i> <span>Orders</span>
+                </a>
+                <a href="#" class="nav-link" data-target="products">
+                    <i data-lucide="flower"></i> <span>Products</span>
+                </a>
+                <a href="#" class="nav-link" data-target="customers">
+                    <i data-lucide="users"></i> <span>Customers</span>
+                </a>
+                <div class="nav-divider"></div>
+                <a href="#" class="nav-link" data-target="storefront">
+                    <i data-lucide="external-link"></i> <span>Store Preview</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Rose+Manager&background=ff6b9a&color=fff" alt="Admin">
+                    <div class="admin-info">
+                        <p class="name">Rose Manager</p>
+                        <p class="role">Head Florist</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <h1 id="page-title">Dashboard Overview</h1>
+                <div class="top-actions">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search orders, flowers...">
+                    </div>
+                    <button class="icon-btn"><i data-lucide="bell"></i><span class="dot"></span></button>
+                </div>
+            </header>
+
+            <div id="dashboard" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon pink"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-data">
+                            <p class="label">Total Sales</p>
+                            <h3>$14,250.00</h3>
+                            <span class="trend up">+12% this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i data-lucide="package"></i></div>
+                        <div class="stat-data">
+                            <p class="label">Total Orders</p>
+                            <h3>482</h3>
+                            <span class="trend up">+5% today</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon gold"><i data-lucide="heart"></i></div>
+                        <div class="stat-data">
+                            <p class="label">New Customers</p>
+                            <h3>94</h3>
+                            <span class="trend up">+18% this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-bottom-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h4>Revenue Analytics</h4>
+                            <select><option>Last 7 Days</option></select>
+                        </div>
+                        <div class="bar-chart" id="revenueChart">
+                            </div>
+                    </div>
+                    <div class="recent-messages">
+                        <h4>Customer Messages</h4>
+                        <div class="msg-list" id="msgList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders" class="view-section">
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Arrangement</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="products" class="view-section">
+                <div class="view-header">
+                    <h3>Inventory Management</h3>
+                    <button class="btn-primary">Add New Flower</button>
+                </div>
+                <div class="product-list-grid" id="adminProductList">
+                    </div>
+            </div>
+
+            <div id="storefront" class="view-section">
+                <div class="store-hero">
+                    <h2>Premium Floral Collections</h2>
+                    <p>Designed with love, delivered with care.</p>
+                </div>
+                <div class="store-grid" id="storeGrid">
+                    </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
